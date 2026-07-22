@@ -1,0 +1,28 @@
+<header class="app-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/feed">
+      <span class="brand-mark">AC</span>
+      <span class="brand-name">Active Crew</span>
+    </a>
+
+    @if (auth.isLoggedIn()) {
+      <nav class="header-nav">
+        <a routerLink="/feed" routerLinkActive="active">Feed</a>
+        <a routerLink="/activities/new" routerLinkActive="active">Post activity</a>
+      </nav>
+      <div class="header-user">
+        <span class="user-name">{{ auth.currentUser()?.name }}</span>
+        <button class="btn-logout" (click)="auth.logout()">Sign out</button>
+      </div>
+    } @else {
+      <div class="header-user">
+        <a routerLink="/login" class="header-link">Sign in</a>
+        <a routerLink="/register" class="btn btn-accent btn-sm">Get started</a>
+      </div>
+    }
+  </div>
+</header>
+
+<main class="app-main">
+  <router-outlet />
+</main>

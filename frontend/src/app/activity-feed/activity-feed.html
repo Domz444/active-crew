@@ -1,0 +1,119 @@
+<div class="feed-page">
+  <div class="feed-header">
+    <div>
+      <h1>Upcoming activities</h1>
+      <p class="subtitle">Trail runs, rides, and swims posted by the community</p>
+    </div>
+    <a routerLink="/activities/new" class="btn btn-accent">+ Post an activity</a>
+  </div>
+
+  <button type="button" class="btn btn-ghost filters-toggle" (click)="toggleFilters()">
+    {{ filtersOpen() ? 'Hide filters' : 'Filters' }}
+  </button>
+
+  <div class="filters" [class.open]="filtersOpen()">
+    <select [(ngModel)]="sportFilter" (ngModelChange)="load()">
+      <option value="">All sports</option>
+      @for (s of sports; track s.value) {
+        <option [value]="s.value">{{ s.icon }} {{ s.label }}</option>
+      }
+    </select>
+
+    <input
+      type="text"
+      placeholder="Filter by city..."
+      [(ngModel)]="cityFilter"
+      (ngModelChange)="load()"
+    />
+
+    <input type="date" [(ngModel)]="dateFilter" (ngModelChange)="load()" />
+
+    <select [(ngModel)]="difficultyFilter" (ngModelChange)="load()">
+      <option value="">Any difficulty</option>
+      @for (d of difficulties; track d.value) {
+        <option [value]="d.value">{{ d.label }}</option>
+      }
+    </select>
+
+    <select [(ngModel)]="timeOfDayFilter" (ngModelChange)="load()">
+      <option value="">Any time of day</option>
+      <option value="morning">Morning</option>
+      <option value="afternoon">Afternoon</option>
+      <option value="evening">Evening</option>
+    </select>
+
+    <select [(ngModel)]="freePaidFilter" (ngModelChange)="load()">
+      <option value="">Free &amp; paid</option>
+      <option value="free">Free only</option>
+      <option value="paid">Paid only</option>
+    </select>
+
+    <select [(ngModel)]="visibilityFilter" (ngModelChange)="load()">
+      <option value="">Any group type</option>
+      @for (v of visibilities; track v.value) {
+        <option [value]="v.value">{{ v.label }}</option>
+      }
+    </select>
+
+    <label class="checkbox-field">
+      <input type="checkbox" [(ngModel)]="spacesAvailableFilter" (ngModelChange)="load()" />
+      Spaces available
+    </label>
+
+    <div class="distance-filter">
+      @if (!myLocation()) {
+        <button type="button" class="btn btn-ghost" [disabled]="locating()" (click)="useMyLocation()">
+          {{ locating() ? 'Locating...' : 'Use my location' }}
+        </button>
+      } @else {
+        <select [(ngModel)]="maxDistanceKm">
+          @for (d of distanceOptions; track d) {
+            <option [ngValue]="d">Within {{ d }} km</option>
+          }
+        </select>
+        <button type="button" class="btn btn-ghost" (click)="clearLocation()">Clear</button>
+      }
+      @if (locationError()) {
+        <span class="action-error">{{ locationError() }}</span>
+      }
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="status-msg">Loading activities...</p>
+  } @else if (error()) {
+    <p class="status-msg error">{{ error() }}</p>
+  } @else if (filteredActivities().length === 0) {
+    <p class="status-msg">No upcoming activities match your filters yet — be the first to post one.</p>
+  } @else {
+    <div class="activity-list">
+      @for (activity of filteredActivities(); track activity._id) {
+        <a [routerLink]="['/activities', activity._id]" class="activity-card">
+          <span class="sport-badge" [class]="'sport-' + activity.sport">
+            {{ sportIcon(activity.sport) }} {{ sportLabel(activity.sport) }}
+          </span>
+          <h3>{{ activity.title }}</h3>
+          <div class="meta-row">
+            <span>{{ activity.dateTime | date: 'EEE d MMM, HH:mm' }}</span>
+            <span>{{ activity.city }}</span>
+          </div>
+          @if (activity.paceEffort) {
+            <p class="pace">{{ activity.paceEffort }}</p>
+          }
+          <div class="card-footer">
+            <span class="host">Hosted by {{ activity.creator.name }}</span>
+            <span class="spots">
+              {{ activity.participantCount }} joined
+              @if (activity.spotsLeft !== null) {
+                · {{ activity.spotsLeft }} spots left
+              }
+            </span>
+          </div>
+          <span class="action-pill" [class]="'state-' + actionFor(activity).state">
+            {{ actionFor(activity).text }}
+          </span>
+        </a>
+      }
+    </div>
+  }
+</div>

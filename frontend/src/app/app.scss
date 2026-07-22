@@ -1,0 +1,104 @@
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--forest);
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--forest);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+}
+
+.header-nav {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+
+  a {
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-2);
+
+    &:hover {
+      background: var(--surface-muted);
+    }
+
+    &.active {
+      color: var(--forest);
+      background: var(--surface-muted);
+    }
+  }
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.header-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.btn-logout {
+  border: 1.5px solid var(--border-mid);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-2);
+
+  &:hover {
+    background: var(--surface-muted);
+  }
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 13.5px;
+}
+
+.app-main {
+  min-height: calc(100vh - 61px);
+}

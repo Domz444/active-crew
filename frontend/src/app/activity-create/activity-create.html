@@ -1,0 +1,120 @@
+<div class="create-page">
+  <a routerLink="/feed" class="back-link">&larr; Back to feed</a>
+
+  <div class="create-card">
+    <h1>Post an activity</h1>
+    <p class="subtitle">Let people know what you're doing and when</p>
+
+    <form (ngSubmit)="submit()">
+      <div class="field">
+        <label for="sport">Sport</label>
+        <select id="sport" [(ngModel)]="sport" name="sport">
+          @for (s of sports; track s.value) {
+            <option [value]="s.value">{{ s.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" type="text" [(ngModel)]="title" name="title" placeholder="e.g. Table Mountain sunrise loop" />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="dateTime">Date &amp; time</label>
+          <input id="dateTime" type="datetime-local" [(ngModel)]="dateTime" name="dateTime" />
+        </div>
+        <div class="field">
+          <label for="maxParticipants">Max participants (optional)</label>
+          <input id="maxParticipants" type="number" min="1" [(ngModel)]="maxParticipants" name="maxParticipants" placeholder="No limit" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="location">Meeting point</label>
+          <input id="location" type="text" [(ngModel)]="location" name="location" placeholder="e.g. Constantia Nek parking lot" />
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" type="text" [(ngModel)]="city" name="city" placeholder="e.g. Cape Town" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="paceEffort">Pace / effort</label>
+        <input id="paceEffort" type="text" [(ngModel)]="paceEffort" name="paceEffort" placeholder="e.g. Easy, conversational pace" />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="distanceKm">Distance (km, optional)</label>
+          <input id="distanceKm" type="number" min="0" step="0.1" [(ngModel)]="distanceKm" name="distanceKm" />
+        </div>
+        <div class="field">
+          <label for="durationMinutes">Expected duration (min, optional)</label>
+          <input id="durationMinutes" type="number" min="0" [(ngModel)]="durationMinutes" name="durationMinutes" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="difficulty">Difficulty (optional)</label>
+          <select id="difficulty" [(ngModel)]="difficulty" name="difficulty">
+            <option value="">Not specified</option>
+            @for (d of difficulties; track d.value) {
+              <option [value]="d.value">{{ d.label }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="equipment">Equipment required (optional)</label>
+          <input id="equipment" type="text" [(ngModel)]="equipment" name="equipment" placeholder="e.g. Trail shoes, headlamp" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="price">Price (Rand, optional)</label>
+          <input id="price" type="number" min="0" [(ngModel)]="price" name="price" placeholder="Leave blank if free" />
+        </div>
+        <div class="field">
+          <label for="visibility">Group type</label>
+          <select id="visibility" [(ngModel)]="visibility" name="visibility">
+            @for (v of visibilities; track v.value) {
+              <option [value]="v.value">{{ v.label }}</option>
+            }
+          </select>
+          <p class="field-note">This is a label only for now — it doesn't restrict who can see or join.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="description">Description (optional)</label>
+        <textarea id="description" [(ngModel)]="description" name="description" rows="3" placeholder="Anything else people should know"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Pin on map (optional)</label>
+        <div class="create-map" #createMapEl></div>
+        <p class="field-note">
+          @if (lat != null && lng != null) {
+            Pin set at {{ lat | number: '1.4-4' }}, {{ lng | number: '1.4-4' }}
+            <button type="button" class="clear-pin" (click)="clearPin()">Clear</button>
+          } @else {
+            No pin set — click the map to drop one. Without it, the map and distance-from-me features will be hidden on the detail page.
+          }
+        </p>
+      </div>
+
+      @if (error()) {
+        <div class="error-msg">{{ error() }}</div>
+      }
+
+      <button type="submit" class="btn btn-accent" [disabled]="loading()">
+        {{ loading() ? 'Posting...' : 'Post activity' }}
+      </button>
+    </form>
+  </div>
+</div>

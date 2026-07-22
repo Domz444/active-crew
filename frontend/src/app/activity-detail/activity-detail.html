@@ -1,0 +1,180 @@
+<div class="detail-page">
+  <a routerLink="/feed" class="back-link">&larr; Back to feed</a>
+
+  @if (loading()) {
+    <p class="status-msg">Loading...</p>
+  } @else if (error()) {
+    <p class="status-msg error">{{ error() }}</p>
+  } @else if (activity(); as a) {
+    <div class="detail-card">
+      <div class="badge-row">
+        <span class="sport-badge" [class]="'sport-' + a.sport">{{ sportIcon(a.sport) }} {{ sportLabel(a.sport) }}</span>
+        <span class="visibility-badge" [class]="'visibility-' + a.visibility">{{ a.visibility === 'open' ? 'Open to all' : (a.visibility | titlecase) }}</span>
+        <span class="price-badge">{{ a.price ? 'From R' + a.price : 'Free' }}</span>
+      </div>
+      <h1>{{ a.title }}</h1>
+
+      @if (a.visibility !== 'open') {
+        <p class="hint visibility-hint">This is a "{{ a.visibility }}" activity — it's just a label for now, everyone can still see and join it.</p>
+      }
+
+      @if (weather(); as w) {
+        <div class="weather-pill">
+          <span class="weather-emoji">{{ w.emoji }}</span>
+          <span>{{ w.label }}, {{ w.minTemp | number: '1.0-0' }}&deg;&ndash;{{ w.maxTemp | number: '1.0-0' }}&deg;C</span>
+        </div>
+      }
+
+      <div class="meta-grid">
+        <div>
+          <span class="meta-label">When</span>
+          <span class="meta-value">{{ a.dateTime | date: 'EEEE d MMM, HH:mm' }}</span>
+        </div>
+        <div>
+          <span class="meta-label">Where</span>
+          <span class="meta-value">{{ a.location }}, {{ a.city }}</span>
+        </div>
+        @if (a.paceEffort) {
+          <div>
+            <span class="meta-label">Pace / effort</span>
+            <span class="meta-value">{{ a.paceEffort }}</span>
+          </div>
+        }
+        @if (a.distanceKm) {
+          <div>
+            <span class="meta-label">Distance</span>
+            <span class="meta-value">{{ a.distanceKm }} km</span>
+          </div>
+        }
+        @if (a.durationMinutes) {
+          <div>
+            <span class="meta-label">Duration</span>
+            <span class="meta-value">~{{ a.durationMinutes }} min</span>
+          </div>
+        }
+        @if (a.difficulty) {
+          <div>
+            <span class="meta-label">Difficulty</span>
+            <span class="meta-value">{{ a.difficulty | titlecase }}</span>
+          </div>
+        }
+        @if (a.equipment) {
+          <div>
+            <span class="meta-label">Equipment</span>
+            <span class="meta-value">{{ a.equipment }}</span>
+          </div>
+        }
+        <div>
+          <span class="meta-label">Hosted by</span>
+          <span class="meta-value">{{ a.creator.name }}</span>
+        </div>
+      </div>
+
+      @if (a.description) {
+        <p class="description">{{ a.description }}</p>
+      }
+
+      @if (a.lat != null && a.lng != null) {
+        <div class="map-container" #mapEl></div>
+      }
+
+      <div class="action-row">
+        @if (isCreator()) {
+          <span class="hint">You created this activity.</span>
+        } @else if (hasJoined()) {
+          <button class="btn btn-ghost" [disabled]="actionLoading()" (click)="leave()">
+            {{ actionLoading() ? 'Leaving...' : 'Leave activity' }}
+          </button>
+        } @else if (isWaitlisted()) {
+          <button class="btn btn-ghost" [disabled]="actionLoading()" (click)="leave()">
+            {{ actionLoading() ? 'Leaving...' : 'Leave waitlist' }}
+          </button>
+        } @else if (isFull()) {
+          <button class="btn btn-accent" [disabled]="actionLoading()" (click)="join()">
+            {{ actionLoading() ? 'Joining...' : 'Join waitlist' }}
+          </button>
+        } @else {
+          <button class="btn btn-accent" [disabled]="actionLoading()" (click)="join()">
+            {{ actionLoading() ? 'Joining...' : 'Join activity' }}
+          </button>
+        }
+
+        @if (actionError()) {
+          <span class="action-error">{{ actionError() }}</span>
+        }
+      </div>
+
+      <div class="host-card">
+        <h3>Host</h3>
+        <p class="host-name">{{ a.creator.name }}</p>
+        @if (a.creator.homeCity) {
+          <p class="host-meta">Based in {{ a.creator.homeCity }}</p>
+        }
+        @if (a.creator.bio) {
+          <p class="host-bio">{{ a.creator.bio }}</p>
+        }
+      </div>
+
+      <div class="participants">
+        <h3>
+          Participants ({{ a.participants.length }}{{ a.maxParticipants ? ' / ' + a.maxParticipants : '' }})
+        </h3>
+        @if (a.participants.length === 0) {
+          <p class="hint">No one has joined yet — be the first.</p>
+        } @else {
+          <ul class="participant-list">
+            @for (p of a.participants; track p.user._id) {
+              <li>{{ p.user.name }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      @if (a.waitlist.length > 0) {
+        <div class="participants">
+          <h3>Waitlist ({{ a.waitlist.length }})</h3>
+          <ul class="participant-list">
+            @for (p of a.waitlist; track p.user._id) {
+              <li>{{ p.user.name }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      <div class="comments">
+        <h3>Comments</h3>
+        @if (comments().length === 0) {
+          <p class="hint">No comments yet.</p>
+        } @else {
+          <ul class="comment-list">
+            @for (c of comments(); track c._id) {
+              <li>
+                <span class="comment-author">{{ c.author.name }}</span>
+                <span class="comment-text">{{ c.text }}</span>
+              </li>
+            }
+          </ul>
+        }
+
+        @if (auth.isLoggedIn()) {
+          <div class="comment-form">
+            <textarea
+              rows="2"
+              placeholder="Say something to the group..."
+              [(ngModel)]="commentText"
+              name="commentText"
+            ></textarea>
+            @if (commentError()) {
+              <div class="error-msg">{{ commentError() }}</div>
+            }
+            <button class="btn btn-ghost" [disabled]="commentLoading()" (click)="submitComment()">
+              {{ commentLoading() ? 'Posting...' : 'Post comment' }}
+            </button>
+          </div>
+        } @else {
+          <p class="hint"><a routerLink="/login">Sign in</a> to comment.</p>
+        }
+      </div>
+    </div>
+  }
+</div>

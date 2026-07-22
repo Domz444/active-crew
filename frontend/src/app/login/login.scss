@@ -1,0 +1,123 @@
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--forest-dark) 0%, var(--forest) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse at center, rgba(217, 102, 43, 0.14) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+}
+
+.auth-card {
+  background: var(--surface);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 52px 44px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 1px rgba(217, 102, 43, 0.08), 0 8px 24px rgba(0, 0, 0, 0.2), 0 32px 64px rgba(0, 0, 0, 0.28);
+}
+
+.auth-logo {
+  margin-bottom: 24px;
+
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
+    border: 1px solid rgba(217, 102, 43, 0.3);
+    color: var(--clay);
+    font-weight: 800;
+    font-size: 20px;
+    border-radius: 16px;
+    letter-spacing: -0.5px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.auth-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-1);
+  margin: 0 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+  font-size: 14px;
+  color: var(--text-3);
+  margin: 0 0 36px;
+}
+
+.auth-form {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-2);
+    letter-spacing: 0.2px;
+  }
+
+  input {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 15px;
+    color: var(--text-1);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--surface);
+
+    &:focus {
+      border-color: var(--clay);
+      box-shadow: 0 0 0 3px rgba(217, 102, 43, 0.12);
+    }
+
+    &:disabled {
+      background: var(--bg);
+      cursor: not-allowed;
+    }
+  }
+}
+
+.auth-switch {
+  margin: 24px 0 0;
+  font-size: 13.5px;
+  color: var(--text-3);
+
+  a {
+    color: var(--forest);
+    font-weight: 700;
+  }
+}
